@@ -9,13 +9,7 @@ It consists of two parts:
 
 # Installation
 
-## Chrome Extension
-
-*Coming soon*
-
-## Dashboard
-
-*Coming soon*
+You can find instructions on how to get up and running with IsThisLegit [[here|Installation]].
 
 # Support
 
