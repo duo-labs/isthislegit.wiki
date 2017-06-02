@@ -9,4 +9,6 @@
     * Creating Response Templates
     * Using Rules
     * Creating Custom Rules
+* Contributing
+    * Developing on IsThisLegit
 * Questions? Issues?
