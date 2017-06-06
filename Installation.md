@@ -28,10 +28,38 @@ To create a new project, navigate to the [Google Cloud Console](https://console.
 
 From the project drop-down, create a new project by selecting *Create a new project.* You can call this project whatever you want, such as "isthislegit". The project ID will be provided to you.
 
-### Setting up OAuth
+## Deploying the Project
 
-### Creating a Service Account
+It's recommended to deploy the project using the Google Cloud SDK. You can do this using the `gcloud` tool available for your platform.
 
-### Deploying the Project
+When the tool is installed and the SDK is setup, setup a new configuration using the following commands:
+
+```
+gcloud config configurations create isthislegit-dev
+gcloud config configurations activate isthislegit-dev
+gcloud config set project isthislegit-XXXXXX
+```
+
+To deploy the app, you will need to authorize `gcloud` to use your Google Account. It's very likely you did this when setting up the `gcloud` tool the first time, but if you haven't done this before you can authorize an account by running `gcloud auth`.
+
+The project should be active! You can navigate to the project using `gcloud app browse`.
+
+**Note: It takes a few minutes for GAE to setup the Datastore indexes used by IsThisLegit. If you get HTTP 500 errors, give it a few minutes and try again.**
+
+## Creating a Service Account
+We're almost done! The last step is to setup is to setup the service account which is used to fetch email, and more.
+
+After deploying your app to GAE, a built-in service account was created. We need to delegate this account to have access to certain user data in G Suite. You can find more information about G Suite Domain-Wide Delegation of Authority [here.](https://developers.google.com/admin-sdk/directory/v1/guides/delegation). The relevant steps are:
+
+In the Google Cloud Console, navigate to *IAM & Admin > Service Accounts* and locate the "App Engine default service account". Edit this account and click "Enable G Suite Domain-wide Delegation".
+
+Back in your G Suite admin console, perform the following steps:
+
+1. Select Security from the list of controls. If you don't see Security listed, select More controls from the gray bar at the bottom of the page, then select Security from the list of controls.
+2. Select Advanced settings from the list of options.
+3. Select Manage API client access in the Authentication section.
+4. In the Client name field enter the service account's Client ID.
+5. In the One or More API Scopes field enter the following: `https://www.googleapis.com/auth/admin.directory.user.readonly`
+6. Click the Authorize button.
 
 # Testing Everything
