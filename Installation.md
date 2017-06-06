@@ -17,12 +17,21 @@ This will clone the contents of the repo into a folder called `isthislegit`.
 
 # Installing the Dashboard
 
-The first step in getting up and running with IsThisLegit is to install the dashboard. This is a web application that is responsible for collecting phishing reports. It is also the analyst's window into collected reports, allowing them to view, respond, and categorize reports.
+The IsThisLegit dashboard is a web application that is responsible for collecting phishing reports. It is also the analyst's window into collected reports, allowing them to view, respond, and categorize reports.
 
 ## Setting up the GAE Project
 
-## Creating a Service Account
+### Creating the Project
+The dashboard is deployed as a Google App Engine project. This means that a new GAE project will need to be created to host your instance of IsThisLegit. You can find instructions on how to do this [here](https://developers.google.com/identity/sign-in/web/devconsole-project), but we repeat them below.
 
-# Installing the Chrome Extension
+To create a new project, navigate to the [Google Cloud Console](https://console.cloud.google.com).
+
+From the project drop-down, create a new project by selecting *Create a new project.* You can call this project whatever you want, such as "isthislegit". The project ID will be provided to you.
+
+### Setting up OAuth
+
+### Creating a Service Account
+
+### Deploying the Project
 
 # Testing Everything
