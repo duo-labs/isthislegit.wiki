@@ -15,6 +15,12 @@ git clone https://github.com/duo-labs/isthislegit.git
 
 This will clone the contents of the repo into a folder called `isthislegit`.
 
+Next, you need to install the needed Python dependencies. It's recommended to install them to a local `lib/` folder so that Google App Engine can use them when the project is uploaded. You can do that with this command after you `cd` into the `isthislegit` folder:
+
+```
+pip install -r requirements.txt -t lib/
+```
+
 # Installing the Dashboard
 
 The IsThisLegit dashboard is a web application that is responsible for collecting phishing reports. It is also the analyst's window into collected reports, allowing them to view, respond, and categorize reports.
@@ -52,6 +58,12 @@ We're almost done! The last step is to setup is to setup the service account whi
 After deploying your app to GAE, a built-in service account was created. We need to delegate this account to have access to certain user data in G Suite. You can find more information about G Suite Domain-Wide Delegation of Authority [here.](https://developers.google.com/admin-sdk/directory/v1/guides/delegation). The relevant steps are:
 
 In the Google Cloud Console, navigate to *IAM & Admin > Service Accounts* and locate the "App Engine default service account". Edit this account and click "Enable G Suite Domain-wide Delegation".
+
+You'll also need to create a key pair for the service account so it can hit Google API's. *This key pair shouldn't be shared with anyone.* You can create this key pair by selecting "Create key" in the navigation that appears when hovering over your service account. Select "JSON" as the type and click "Create".
+
+This downloaded file should be renamed to `service_account_key.json` and moved into the root of the `isthislegit` repo folder.
+
+You can find more information about service accounts and how to create key pairs [here](https://developers.google.com/identity/protocols/OAuth2ServiceAccount).
 
 Back in your G Suite admin console, perform the following steps:
 
