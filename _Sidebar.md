@@ -5,7 +5,7 @@
 * Using the Dashboard
     * Viewing Reports
     * Responding to Reports
-    * Searching for Reports
+    * [[Searching for Reports|Searching-for-Reports]]
     * Creating Response Templates
     * Using Rules
     * Creating Custom Rules
