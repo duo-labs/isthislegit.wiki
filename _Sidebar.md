@@ -9,6 +9,7 @@
     * Creating Response Templates
     * Using Rules
     * Creating Custom Rules
+    * [[Webhooks|Webhooks]]
 * Contributing
     * Developing on IsThisLegit
 * Questions? Issues?
