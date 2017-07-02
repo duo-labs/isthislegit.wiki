@@ -39,12 +39,47 @@ Webhook events are sent for the following actions:
 
 ## Report Created
 
+Fires when a report is created.
+
 | Field        | Value                                  |
 | ------------ | -------------------------------------- |
 | event_type   | `report_created`                       |
 | name         | Report Created                         |
 | message      | <reporter> submitted this report.      |
 | details      | `{ "report": <report_as_json> }`       |
+
+## Response Created
+
+Fires when a report is responded to.
+
+| Field        | Value                                                            |
+| ------------ | ---------------------------------------------------------------- |
+| event_type   | `response_created`                                               |
+| name         | Response Created                                                 |
+| message      | <responder> responded to this report as <sender>.                |
+| details      | `{ "report": <report_as_json>, "response": <response_as_json> }` |
+
+## Report Attribute Changed
+
+Fires when a report attribute (e.g. report status) is changed.
+
+| Field        | Value                                                                       |
+| ------------ | --------------------------------------------------------------------------- |
+| event_type   | `report_changed`                                                            |
+| name         | Report Changed                                                              |
+| message      | <creator> has changed the <attriute> of this report to <value>.             |
+| details      | `{ "report": <report_as_json>, "attr": <attribute>, "value": <new value> }` |
+
+## Rule Match
+
+Fires when a rule matches a report.
+
+| Field        | Value                                                                       |
+| ------------ | --------------------------------------------------------------------------- |
+| event_type   | `rule_matched`                                                              |
+| name         | Rule Matched                                                                |
+| message      | Rule <rule_name> matched this report.                                       |
+| details      | `{ "report": <report_as_json>, "rule": <rule_as_json> }`                    |
 
 # Example Webhook Request
 
