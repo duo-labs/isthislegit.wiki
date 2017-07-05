@@ -8,7 +8,7 @@
     * [[Searching for Reports|Searching-for-Reports]]
     * Creating Response Templates
     * Using Rules
-    * Creating Custom Rules
+    * [[Creating Custom Actions|Creating-Custom-Actions]]
     * [[Webhooks|Webhooks]]
 * Contributing
     * Developing on IsThisLegit
