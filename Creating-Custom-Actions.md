@@ -32,5 +32,32 @@ class VirusTotalAction(BaseAction):
     '''
     Coming soon
     '''
+```
+
+_Coming Soon_
+
+# Helpful Utility Modules
+
+While you are free to implement actions however you want, there are a few helpful utility modules (called "service providers") provided by IsThisLegit that you may find helpful in performing common tasks. Most of them are found in the `services/` folder.
+
+## Background Worker
+
+Keep in mind that every action is executed synchronously when a report is submitted. This can be fine for quicker actions (like simply updating a report attribute), but it can hurt the user experience for more complex actions involving reaching out to external services.
+
+To make the user experience more snappy, it's recommended to execute non-critical or slow tasks in the background using the background worker. This is as simple as importing the `services.worker.worker_provider` and starting a background task like this:
+
+```python
+worker_provider.add_task(
+    function_name,
+    arg1, arg2,
+    kwarg1=value, kwarg2=value
+)
+```
+
+The first argument is the function you want to execute, followed by any args/kwargs you want sent as options to the function.
+
+## Sending Email
+
+You may wish to send an email as part of your action.
 
 _Coming Soon_
