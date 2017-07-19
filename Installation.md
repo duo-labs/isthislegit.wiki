@@ -48,6 +48,8 @@ gcloud config set project isthislegit-XXXXXX
 
 To deploy the app, you will need to authorize `gcloud` to use your Google Account. It's very likely you did this when setting up the `gcloud` tool the first time, but if you haven't done this before you can authorize an account by running `gcloud auth`.
 
+Next you need to deploy the application to GAE. You can do this using the command `gcloud app deploy app.yaml index.yaml`
+
 The project should be active! You can navigate to the project using `gcloud app browse`.
 
 **Note: It takes a few minutes for GAE to setup the Datastore indexes used by IsThisLegit. If you get HTTP 500 errors, give it a few minutes and try again.**
