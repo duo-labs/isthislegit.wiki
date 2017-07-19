@@ -67,13 +67,15 @@ This downloaded file should be renamed to `service_account_key.json` and moved i
 
 You can find more information about service accounts and how to create key pairs [here](https://developers.google.com/identity/protocols/OAuth2ServiceAccount).
 
+To setup the domain wide delegation, we'll need the client ID for the client that was just created for use with the service account. Back on the service account app engine page, click the link for "View Client ID" under the "Options" column.
+
 Back in your G Suite admin console, perform the following steps:
 
 1. Select Security from the list of controls. If you don't see Security listed, select More controls from the gray bar at the bottom of the page, then select Security from the list of controls.
 2. Select Advanced settings from the list of options.
 3. Select Manage API client access in the Authentication section.
-4. In the Client name field enter the service account's Client ID.
-5. In the One or More API Scopes field enter the following: `https://www.googleapis.com/auth/admin.directory.user.readonly`
+4. In the Client name field enter the service account's Client ID that we copied earlier.
+5. In the One or More API Scopes field enter the following: `https://www.googleapis.com/auth/gmail.readonly`
 6. Click the Authorize button.
 
 # Testing Everything
