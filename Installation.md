@@ -14,3 +14,18 @@ For the initial release, you'll need to deploy the extension to the webstore. Th
 Since the extension uses the Gmail API to fetch the email from the user's inbox, there has to be an OAuth app created that the user authenticates to. We _could_ setup a single application, share the client details and have everyone authenticate to that app, but that could introduce a single point of failure, and wouldn't let you control all aspects of the extension.
 
 So, you'll first need to get your app up and running in the webstore.
+
+<coming soon>
+
+After you have your client ID setup, you'll need to add the OAuth details to your manifest. Simply open up the `manifest.json` file in a text editor and add the following to the end (don't forget to put a comma after the `permissions` block!):
+
+```
+"oauth": {
+    "client_id": "YOUR CLIENT ID",
+    "scopes": [
+        "https://www.googleapis.com/auth/gmail.modify"
+    ]
+}
+```
+
+Then, zip up the extension and re-upload to the webstore and you should be good to go!
