@@ -7,7 +7,59 @@ The IsThisLegit Chrome extension simply adds a button to Gmail that, when clicke
 
 There are two parts to installing the extension - deploying the extension to the webstore and pushing the extension out to your users.
 
-## Deploying to the Webstore
+## Cloning the Repo
+
+The first step to setting up the project is to clone the repo from Github. You can do this using the following command:
+
+```
+git clone https://github.com/duo-labs/isthislegit.git
+```
+
+This will clone the contents of the repo into a folder called `isthislegit`.
+
+Next, you need to install the needed Python dependencies. It's recommended to install them to a local `lib/` folder so that Google App Engine can use them when the project is uploaded. You can do that with this command after you `cd` into the `isthislegit` folder:
+
+```
+pip install -r requirements.txt -t lib/
+```
+
+## Installing the Dashboard
+
+The IsThisLegit dashboard is a web application that is responsible for collecting phishing reports. It is also the analyst's window into collected reports, allowing them to view, respond, and categorize reports.
+
+### Setting up the GAE Project
+
+#### Creating the Project
+
+The dashboard is deployed as a Google App Engine project. This means that a new GAE project will need to be created to host your instance of IsThisLegit. You can find instructions on how to do this [here](https://developers.google.com/identity/sign-in/web/devconsole-project), but we repeat them below.
+
+To create a new project, navigate to the [Google Cloud Console](https://console.cloud.google.com/).
+
+From the project drop-down, create a new project by selecting _Create a new project_. You can call this project whatever you want, such as "isthislegit". The project ID will be provided to you.
+
+#### Deploying the Project
+
+It's recommended to deploy the project using the Google Cloud SDK. You can do this using the `gcloud` tool available for your platform.
+
+When the tool is installed and the SDK is setup, setup a new configuration using the following commands:
+
+```
+gcloud config configurations create isthislegit-dev
+gcloud config configurations activate isthislegit-dev
+gcloud config set project isthislegit-XXXXXX
+```
+
+To deploy the app, you will need to authorize `gcloud` to use your Google Account. It's very likely you did this when setting up the `gcloud` tool the first time, but if you haven't done this before you can authorize an account by running `gcloud auth`.
+
+Next you need to deploy the application to GAE. You can do this using the command `gcloud app deploy app.yaml index.yaml`
+
+The project should be active! You can navigate to the project using `gcloud app browse`.
+
+**Note: It takes a few minutes for GAE to setup the Datastore indexes used by IsThisLegit. If you get HTTP 500 errors, give it a few minutes and try again.**
+
+## Installing the Extension
+
+### Deploying to the Webstore
 
 For the initial release, you'll need to deploy the extension to the webstore. This may seem like a pain, but we promise it's for good reason.
 
