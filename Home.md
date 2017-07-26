@@ -1,4 +1,4 @@
-![IsThisLegit Logo](http://i.imgur.com/KcQ5Gb3.png)
+![IsThisLegit Logo](https://i.imgur.com/Nnn7rgB.png)
 
 # About
 
