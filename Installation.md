@@ -20,7 +20,7 @@ git clone https://github.com/duo-labs/isthislegit.git
 
 This will clone the contents of the repo into a folder called `isthislegit`.
 
-Next, you need to install the needed Python dependencies. It's recommended to install them to a local `lib/` folder so that Google App Engine can use them when the project is uploaded. You can do that with this command after you `cd` into the `isthislegit` folder:
+Next, you need to install the needed Python dependencies. It's recommended to install them to a local `lib/` folder so that Google App Engine can use them when the project is uploaded. You can do that with this command after you `cd` into the `isthislegit/dashboard` folder:
 
 ```
 pip install -r requirements.txt -t lib/
