@@ -80,7 +80,8 @@ After you have your client ID setup, you'll need to add the OAuth details to you
 "oauth": {
     "client_id": "YOUR CLIENT ID",
     "scopes": [
-        "https://www.googleapis.com/auth/gmail.modify"
+        "https://www.googleapis.com/auth/gmail.modify",
+        "https://www.googleapis.com/auth/gmail.send"
     ]
 }
 ```
