@@ -1,5 +1,4 @@
-# Introduction
-The IsThisLegit Chrome extension simply adds a button to Gmail that, when clicked, gets the email content using the Gmail API and sends it to either the IsThisLegit dashboard or an inbox of your choice.
+IsThisLegit contains two parts: the client and the dashboard. These install docs will help you get up and running with both parts of IsThisLegit.
 
 > Note: You don't have to install the IsThisLegit dashboard to use the extension. You can simply setup the extension to forward emails to a predefined inbox if you don't want to setup the dashboard.
 
@@ -58,6 +57,12 @@ The project should be active! You can navigate to the project using `gcloud app 
 **Note: It takes a few minutes for GAE to setup the Datastore indexes used by IsThisLegit. If you get HTTP 500 errors, give it a few minutes and try again.**
 
 ## Installing the Extension
+
+The client's job is to make it easy for users to report phishing emails to administrators. This means giving easy usability and sending the email where admins want it to go, whether that's the IsThisLegit dashboard or a mailbox managed by the security team.
+
+For this initial release, IsThisLegit is integrated with Gmail through a Chrome Extension. One of our highest priority next steps is to create and release clients for other major mail providers like Office 365 and Outlook.
+
+The IsThisLegit Chrome extension simply adds a button to Gmail that, when clicked, gets the email content using the Gmail API and sends it to either the IsThisLegit dashboard or an inbox of your choice.
 
 ### Deploying to the Webstore
 
