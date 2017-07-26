@@ -1,7 +1,7 @@
 * [[Home|Home]]
 * [[Installation|Installation]]
     * [[Installing the Dashboard|Installation#installing-the-dashboard]]
-    * [[Installing the Chrome Extension|Installation#installing-the-chrome-extension]]
+    * [[Installing the Chrome Extension|Installation#installing-the-extension]]
 * Using the Dashboard
     * [[Viewing Reports|Viewing-Reports]]
     * [[Responding to Reports|Responding-to-Reports]]
