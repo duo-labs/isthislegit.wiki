@@ -2,6 +2,10 @@ IsThisLegit contains two parts: the client and the dashboard. These install docs
 
 > Note: You don't have to install the IsThisLegit dashboard to use the extension. You can simply setup the extension to forward emails to a predefined inbox if you don't want to setup the dashboard.
 
+<p align="center">
+<img src="https://i.imgur.com/imUNYn9.png" width="400">
+</p>
+
 # Installation
 
 There are two parts to installing the extension - deploying the extension to the webstore and pushing the extension out to your users.
