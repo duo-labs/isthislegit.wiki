@@ -1,3 +1,5 @@
+![IsThisLegit Logo](http://i.imgur.com/KcQ5Gb3.png)
+
 # About
 
 IsThisLegit is a tool that makes it easy to collect, analyze, categorize, and respond to phishing emails for your organization.
