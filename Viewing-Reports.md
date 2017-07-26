@@ -48,11 +48,3 @@ The text tab contains the content of the text part of an email.
 The HTML tab contains a preview of the HTML body, as it would have been seen by the user who reported the email. This view also has a prominent tooltip that appears when hovering over any links in the email, making it easy for analysts to see where links are pointing to in the email.
 
 `<screenshot of HTML tab>`
-
-### Attachments Tab
-
-The attachment tab allows analysts to download any email attachments for offline processing or storage.
-
-### Analysis Tab
-
-The analysis tab shows the results of automated analysis performed against the submitted email. For the initial release, this simply includes parsing out the URLs in the email body, but will very quickly be expanded to include the results of _integrations_, which are automated analysis actions such as submitting all URLs to Phishtank, submitting all URLs and attachments to VirusTotal, and more.
