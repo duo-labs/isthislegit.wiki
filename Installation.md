@@ -66,7 +66,17 @@ The client's job is to make it easy for users to report phishing emails to admin
 
 For this initial release, IsThisLegit is integrated with Gmail through a Chrome Extension. One of our highest priority next steps is to create and release clients for other major mail providers like Office 365 and Outlook.
 
-The IsThisLegit Chrome extension simply adds a button to Gmail that, when clicked, gets the email content using the Gmail API and sends it to either the IsThisLegit dashboard or an inbox of your choice.
+The IsThisLegit Chrome extension simply adds a "Report Phishing" button to Gmail that, when clicked, gets the email content using the Gmail API and sends it to either the IsThisLegit dashboard or an inbox of your choice.
+
+<p align="center">
+<img src="https://i.imgur.com/iUOl18E.png">
+</p>
+
+### Getting the Code
+
+The easiest way to get the code for the extension is to download the latest release from our [Releases](https://github.com/duo-labs/isthislegit/releases) page.
+
+Otherwise, you can clone the repository (see above) and you will have the files you need. However, you'll need to generate a zip file for the release. To do this, it's easiest to run `npm install` to fetch the npm dependencies and then run `gulp release` to build the `isthislegit-extension.zip` file.
 
 ### Deploying to the Webstore
 
@@ -76,9 +86,23 @@ Since the extension uses the Gmail API to fetch the email from the user's inbox,
 
 So, you'll first need to get your app up and running in the webstore.
 
-<coming soon>
+To do this, you'll want to setup an account on the [Chrome Webstore Developer Dashboard](https://chrome.google.com/webstore/developer/dashboard/). Don't let the $5 registration fool you - since you will only be deploying this internally, you won't have to pay the fee 🎊 
 
-After you have your client ID setup, you'll need to add the OAuth details to your manifest. Simply open up the `manifest.json` file in a text editor and add the following to the end (don't forget to put a comma after the `permissions` block!):
+Once you have your account setup, click the "Add New Item" button. Here, you can upload the zip file you downloaded earlier.
+
+Once this is uploaded, fill out the self-explanatory details for the application (you don't have to fill out everything). A key thing to note is to select "Private > Everyone at [yourdomain].com" under the "Visibility Options". This restricts the extension to only be installed by people in your GSuite organization.
+
+![](http://i.imgur.com/MrPRh9e.png)
+
+Once the extension is published, you'll be taken to the webstore page for your extension. In the URL, you'll see the 32 character extension ID. We'll want to copy that down for later.
+
+### Creating the OAuth Client
+
+To use the Gmail API, we need to create an OAuth client. If you already installed the dashboard earlier, you can re-use this project, otherwise you'll need to create a new Google Apps Engine project.
+
+You can find information on how to create the OAuth client [here.](https://developer.chrome.com/apps/app_identity#client_id). For the application ID, use the extension ID you copied down earlier after the extension was deployed to the webstore.
+
+After you have your client ID setup, you'll need to add the OAuth details to your manifest. Simply open up the `manifest.json` file (you may need to unzip the extension files to have access to this) in a text editor and add the following to the end (don't forget to put a comma after the `permissions` block!):
 
 ```
 "oauth": {
@@ -90,4 +114,8 @@ After you have your client ID setup, you'll need to add the OAuth details to you
 }
 ```
 
-Then, zip up the extension and re-upload to the webstore and you should be good to go!
+You can find more information about adding oauth scopes [here](https://developer.chrome.com/apps/app_identity#update_manifest).
+
+Due to the way the Google Webstore handles versioning, you will also need to update the `manifest.json` file with an incremented version number. So, if the version is currently 0.1.0, you can increment it to 0.1.1.
+
+Then, zip up the extension files with the new `manifest.json` and re-upload to the webstore using the same method as before and you should be good to go! The extension is ready to be installed, we just have to push it out using GSuite.
