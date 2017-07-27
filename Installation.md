@@ -157,3 +157,36 @@ You can find more information about adding oauth scopes [here](https://developer
 Due to the way the Google Webstore handles versioning, you will also need to update the `manifest.json` file with an incremented version number. So, if the version is currently 0.1.0, you can increment it to 0.1.1.
 
 Then, zip up the extension files with the new `manifest.json` and re-upload to the webstore using the same method as before and you should be good to go! The extension is ready to be installed, we just have to push it out using GSuite.
+
+### Pushing to GSuite
+
+The Chrome extension supported managed settings. A sample `settings.json` file is provided that you can use to setup your settings. The options are listed below:
+
+| Field          | Data Type     | Description                                     |
+| -------------- | ------------- | ----------------------------------------------- |
+| server         | string (Optional) | The URL of the IsThisLegit dashboard listener (e.g. https://project.appspot.com/report/) |
+| domains        | array[string]     | The email address domains the button should appear for (if left blank, the button will always appear) |
+| forwardAddress | string (Optional) | An email address to forward reports to      |
+| deleteOnReport | boolean        | A boolean indicating if the report should be moved to Trash when it is submitted |
+
+After you fill in the values for `settings.json`, you'll need to deploy the app via GSuite.
+
+To do this, navigate to your [GSuite admin console](https://admin.google.com) and navigate to "Device Management" > "Chrome Management" > "App Management". Then, click the 3 dots in the upper right hand corner and select "Add custom app".
+
+<p align="center">
+<img src="https://i.imgur.com/6jfBR2r.png" width="400">
+</p>
+
+In this dialog, you'll enter the extension ID as well as the Chrome webstore URL for the extension.
+
+After this is saved, open the application entry and select "User Settings". Then, select the organization you want to roll out IsThisLegit to in the left hand sidebar. This will cause the following settings to appear:
+
+<p align="center">
+<img src="https://i.imgur.com/LU4eSr7.png" width="400">
+</p>
+
+To upload the settings, simply click "Upload Configuration File" and select your `settings.json` file. Optionally, you can force the installation as well with the "Force Installation" setting.
+
+This will roll out the Chrome extension to your users.
+
+> **Important note: When the extension is received by your users, they will be prompted to approve the extension. Additionally, the first time they click "Report Phishing", an OAuth window will appear for them to give your application permission to fetch email on their behalf. This should only happen once. You may wish to let users know this is happening so they are aware when they click the button.**
