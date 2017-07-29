@@ -6,7 +6,7 @@ There are a couple of ways to respond to reports using IsThisLegit - Quick repli
 
 One important thing to note is that you have the ability to use template variables using the Jinja2 syntax in your responses to make the response more personal or specific to the report.
 
-All template variables are off the `report` object. So, to get put the report subject in a response, you can use `{{report.subject}}.
+All template variables are off the `report` object. So, to get put the report subject in a response, you can use `{{report.subject}}`.
 
 Here is a list of some useful template variables available for use in responses:
 
