@@ -2,6 +2,30 @@ Responding to reports is a good way to let users know that their report was rece
 
 There are a couple of ways to respond to reports using IsThisLegit - Quick replies or auto replies using templates and rules.
 
+# Templating Responses
+
+One important thing to note is that you have the ability to use template variables using the Jinja2 syntax in your responses to make the response more personal or specific to the report.
+
+All template variables are off the `report` object. So, to get put the report subject in a response, you can use `{{report.subject}}.
+
+Here is a list of some useful template variables available for use in responses:
+
+| Field          | Data Type   | Description                                     |
+| -------------- | ----------- | ----------------------------------------------- |
+| report_type    | string      | The type of report (e.g. "email")               |
+| thread_id      | string      | The email thread ID                             |
+| history_id     | string      | The email history ID                            |
+| date_received  | date        | The date the email was received by the reporter |
+| date_reported  | date        | The date the email was reported                 |
+| date_responded | date        | The date the first response (status change/email response) was performed |
+| has_responded  | string      | Boolean for if the report has been responded to |
+| status         | string      | The current report status (e.g. "benign")       |
+| sender         | string      | The email address of the email sender           |
+| reported_by    | string      | The email address of the reporter               |
+| subject        | string      | The email subject                               |
+| html           | string      | The email HTML                                  |
+| text           | string      | The email text                                  |
+
 # Quick Reply
 
 When viewing a report or list of reports, you can click the "Quick Reply" button to send a quick email to the user who submitted the initial report.
