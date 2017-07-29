@@ -40,44 +40,6 @@ To create a new project, navigate to the [Google Cloud Console](https://console.
 
 From the project drop-down, create a new project by selecting _Create a new project_. You can call this project whatever you want, such as "isthislegit". The project ID will be provided to you.
 
-#### Fixing Some Code
-
-Since this code runs on Google App Engine, we have to make a couple of small modifications. Unfortunately, GAE doesn't support libraries with C bindings. Our mail parsing library, `flanker` has two libraries affected.
-
-It's a [P1 bug](https://github.com/duo-labs/isthislegit/issues/1) to fork flanker and make a local, fixed copy but until then, here are the steps for a workaround:
-
-##### Fixed `regex` Imports
-Flanker has multiple files that import the `regex` library- a third party Python regular expressions library. You can change the import statements in the following files from `import regex as re` to `import re`:
-
-```
-flanker/dkim.py:import regex as re
-flanker/mime/bounce.py:import regex as re
-flanker/mime/message/charsets.py:import regex as re
-flanker/mime/message/headers/encodedword.py:import regex as re
-flanker/mime/message/headers/parametrized.py:import regex as re
-flanker/mime/message/headers/parsing.py:import regex
-flanker/mime/message/headers/wrappers.py:import regex as re
-flanker/mime/message/scanner.py:import regex as re
-```
-
-There's also a single instance of a call to `regex.compile` in `flanker/mime/message/headers/parsing.py`. You can change this to `re.compile` and it will work.
-
-##### Fixing `cchardet` Imports
-
-There's one more import to fix. The file `flanker/utils.py` has a line that reads `import cchardet`. You should remove this import. Additionally, in the same file, you should change this line:
-
-```
-def _guess_and_convert_with(value, detector=cchardet):
-```
-
-to this:
-
-```
-def _guess_and_convert_with(value, detector=chardet):
-```
-
-That will fix all the C bindings. This should be fixed within IsThisLegit within a week or so.
-
 #### Deploying the Project
 
 It's recommended to deploy the project using the Google Cloud SDK. You can do this using the `gcloud` tool available for your platform.
