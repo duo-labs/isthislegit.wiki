@@ -105,7 +105,7 @@ You can find information on how to create the OAuth client [here.](https://devel
 After you have your client ID setup, you'll need to add the OAuth details to your manifest. Simply open up the `manifest.json` file (you may need to unzip the extension files to have access to this) in a text editor and add the following to the end (don't forget to put a comma after the `permissions` block!):
 
 ```
-"oauth": {
+"oauth2": {
     "client_id": "YOUR CLIENT ID",
     "scopes": [
         "https://www.googleapis.com/auth/gmail.modify",
